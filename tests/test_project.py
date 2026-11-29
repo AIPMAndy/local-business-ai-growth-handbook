@@ -106,6 +106,20 @@ class ProjectChecks(unittest.TestCase):
         urls=[el.text for el in root.findall('.//{*}loc')]
         self.assertEqual(len(urls),34)
         self.assertEqual(len(set(urls)),len(urls))
+        self.assertEqual((SITE/'llms.txt').read_bytes(),(ROOT/'llms.txt').read_bytes())
+        links=set(re.findall(r'\]\((https://[^)]+)\)',llms))
+        for required in ('index.html','plan.html','tools.html','prompts.html','scripts.html','cases.html','sources.html','privacy.html','downloads/local-business-ai-growth-handbook-guide.pdf','content.json'):
+            self.assertIn(origin+required,links)
+        for url in ('https://metaver.vip/','https://www.a6no1.cn/','https://metaver.vip/services'):
+            self.assertIn(url,links)
+        self.assertIn('微信：AIPMAndy',llms)
+        self.assertIn('2026-11-10',llms)
+        for url in links:
+            if not url.startswith(origin):continue
+            rel=url[len(origin):]
+            target=(SITE/rel).resolve()
+            self.assertTrue(target.is_relative_to(SITE.resolve()) and target.is_file(),url)
+            if rel.endswith('.html'):self.assertIn(url,urls)
         self.assertEqual(set(urls),{origin+str(p.relative_to(SITE)).replace('\\','/') for p in SITE.rglob('*.html') if p.name!='404.html'})
         for p in SITE.rglob('*.html'):
             if p.name=='404.html':continue

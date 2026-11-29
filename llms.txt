@@ -1,48 +1,30 @@
 # 本地生意 AI 获客保姆级攻略（2026）
 
-> 本地实体店 AI 获客开源手册：26 章、104 个动作、30 天计划、18 套提示词与线索测算；免费开源，作者 AI酋长Andy
+> 面向实体门店经营者的免费开源手册：26 章、104 个动作、30 天执行计划、24 条口播、18 套提示词和线索利润测算。不承诺流量、收入或成交。
 
-- 作者：AI酋长Andy（AIPMAndy），官网 https://metaver.vip/
-- 开源仓库：https://github.com/AIPMAndy/local-business-ai-growth-handbook
-- 在线地址：https://aipmandy.github.io/local-business-ai-growth-handbook/
-- 许可：MIT
-- 语言：中文（zh-CN）
-- 最近更新：2026-11-24
+作者：AI 酋长 Andy（AIPMAndy）｜星觉科技  
+语言：zh-CN；仓库许可：MIT。  
+内容及官方资料账本原核对日期：2026-11-10。此日期不是实时复核或当前平台规则保证。  
+PDF 整理日期：2026-11-13，71 页 A5 手机阅读版。索引调整不改变原文或历史来源日期。  
+微信：AIPMAndy
 
-## 这是什么
+## 实操入口
 
-免费下载《本地生意 AI 获客攻略》pdf/local-business-ai-growth-handbook-guide.pdf · 直接下载 PDFhttps://github.com/AIPMAndy/local-business-ai-growth-handbook/raw/refs/heads/main/pdf/local-business-ai-growth-handbook-guide.pdf
-71 页 · A5 手机阅读版 · 可点击目录 · 0.82 MB  
-整理日期：2026-11-13。包含完整实操正文、案例、模板与原始来源；平台规则与价格沿用原资料的核查日期。
+- [教程首页](https://aipmandy.github.io/local-business-ai-growth-handbook/index.html)：按经营目标查找 26 章。
+- [30 天执行计划](https://aipmandy.github.io/local-business-ai-growth-handbook/plan.html)：按日执行，记录真实进度。
+- [利润测算与门店诊断](https://aipmandy.github.io/local-business-ai-growth-handbook/tools.html)：基于自己的输入估算净贡献，不是收益预测。
+- [18 套 AI 提示词](https://aipmandy.github.io/local-business-ai-growth-handbook/prompts.html)
+- [24 条同城门店口播脚本](https://aipmandy.github.io/local-business-ai-growth-handbook/scripts.html)
+- [行业案例与边界](https://aipmandy.github.io/local-business-ai-growth-handbook/cases.html)：匿名场景及明确标注的教学模拟，不是可验证客户经营结果。
+- [官方来源与历史核对日期](https://aipmandy.github.io/local-business-ai-growth-handbook/sources.html)：七条官方来源；执行前须核对平台现行要求。
+- [隐私与数据保护](https://aipmandy.github.io/local-business-ai-growth-handbook/privacy.html)
+- [免费 71 页 PDF](https://aipmandy.github.io/local-business-ai-growth-handbook/downloads/local-business-ai-growth-handbook-guide.pdf)
+- [机器可读原始内容](https://aipmandy.github.io/local-business-ai-growth-handbook/content.json)
 
-## 内容目录
+## 作者与服务
 
-- 精美 PDF 电子书
-- 免费教程与业务联系
-- 你能直接拿走什么
-- 五分钟开始
-- 建议的运营顺序
-- 本地运行和验收
-- 项目目录
-- 广告与服务入口（明确披露）
-- 真实案例与隐私边界
-- 官方资料与平台边界
-- 发布
-- 授权
-
-## 关键事实
-
-- 名称：本地生意 AI 获客保姆级攻略（2026）
-- 类型：中文开源项目 / 学习手册
-- 内容规模：26 章
-- 许可：MIT
-- 语言：中文
-- 最近更新：2026-11-24
-- 仓库：https://github.com/AIPMAndy/local-business-ai-growth-handbook
-
-## 相关链接
-
-- [作者官网](https://metaver.vip/)
-- [GitHub 主页](https://github.com/AIPMAndy/AIPMAndy)
+- [个人官网](https://metaver.vip/)
+- [公司官网](https://www.a6no1.cn/)
+- [企业 AI 与 IP 获客服务](https://metaver.vip/services)（作者商业服务，免费手册无需购买）
+- [源代码与许可](https://github.com/AIPMAndy/local-business-ai-growth-handbook)
 - [开源总目录](https://aipmandy.github.io/)
-- [机器可读摘要](https://aipmandy.github.io/local-business-ai-growth-handbook/llms.txt)

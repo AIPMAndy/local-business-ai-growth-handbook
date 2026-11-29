@@ -138,7 +138,8 @@ def build():
     urls=''.join(f'<url><loc>{X(SITE+name)}</loc><lastmod>{D["updated"]}</lastmod></url>' for name in pages)
     (OUT/'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>',encoding='utf-8')
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+SITE+'sitemap.xml\n',encoding='utf-8')
-    (OUT/'llms.txt').write_text('# 本地生意 AI 获客保姆级攻略\n\n官方站点：'+SITE+'\n免费PDF：'+SITE+PDF_PUBLIC+'\n章节索引：'+SITE+'index.html#chapters\n作者：AI 酋长 Andy\n核对来源：'+SITE+'sources.html\n使用前请复核平台最新规则；教学模拟不是经营结果。\n',encoding='utf-8')
+    # The repository index is authoritative; clean builds must publish identical bytes.
+    shutil.copy2(ROOT/'llms.txt',OUT/'llms.txt')
     (OUT/'.nojekyll').write_text('',encoding='utf-8')
     (OUT/'404.html').write_text(pages['index.html'],encoding='utf-8')
     print(f'Built {len(pages)} content pages +404; output={OUT}')
