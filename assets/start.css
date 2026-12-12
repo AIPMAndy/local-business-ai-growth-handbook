@@ -127,3 +127,80 @@ html:lang(en) .deck-intro{text-wrap:pretty}
   #author-links .deck-urls{display:flex;justify-content:center;gap:0 15px;flex-wrap:wrap}
   #author-links .deck-urls a{min-height:44px}
 }
+/* A local exercise next to the existing public example. */
+.deck .deck-intro .wk-jump{display:flex;justify-content:flex-start;width:fit-content;max-width:100%;min-height:44px;margin-top:6px;color:var(--action);font:700 15px/1.45 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;gap:9px}
+.deck .wk-jump svg{width:17px;height:17px}
+#worksheet{--paper:#fff;--rule:color-mix(in srgb,var(--carbon) 22%,transparent);background:var(--ground);color:var(--carbon);border-block-start:1px solid var(--rule);font:500 16px/1.6 var(--sans);padding:clamp(28px,4vw,64px) var(--padding) 20px;overflow-wrap:anywhere;letter-spacing:0;text-align:left}
+#worksheet *{box-sizing:border-box;min-width:0}
+#worksheet :is(h2,h3,p,ol,li,label,button,select,input,textarea,summary,a){margin:0;font:inherit;letter-spacing:inherit;color:inherit;text-align:start;max-width:none}
+#worksheet :is(.wk-grid,.wk-consult){display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,94px);align-items:start}
+#worksheet :is(.wk-grid,#wk-service){max-width:1176px;margin:auto}
+#worksheet .wk-kicker,#worksheet .wk-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font:650 13px/1.5 var(--mono);color:var(--action)}
+#worksheet #wk-choice{font:650 14px/1.4 var(--sans);text-align:end;color:var(--sub)}
+#worksheet h2{font:730 clamp(28px,2.55vw,40px)/1.24 var(--sans);letter-spacing:-.036em;text-wrap:balance;margin:14px 0 10px}
+#worksheet h3{font:700 24px/1.3 var(--sans);letter-spacing:-.02em}
+#worksheet p{color:var(--sub);line-height:1.6}
+#worksheet #wk-received{margin-top:12px;border-left:3px solid var(--action);padding-left:12px;color:var(--carbon)}
+#worksheet .wk-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 18px}
+#worksheet label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:15px;font-weight:650}
+#worksheet :is(input,textarea,select){display:block;box-shadow:none;border:1px solid color-mix(in srgb,var(--carbon) 53%,var(--paper));border-radius:8px;background:var(--paper);padding:11px 12px;width:100%;min-height:48px;line-height:1.5;font-size:16px;font-weight:500;color-scheme:light}
+#worksheet :is(input,textarea)::placeholder{color:var(--sub);opacity:1}
+#worksheet :is(textarea,select){resize:vertical;margin:7px 0 16px}
+#worksheet .wk-error:not(:empty){color:#a02d25;font-size:15px;font-weight:650;margin:10px 0 16px}
+#worksheet :is(button,a,summary){cursor:pointer;min-height:44px;padding:0;border:0;background:none;box-shadow:none;text-decoration:none;display:inline-flex;align-items:center;font:650 15px/1.4 var(--sans);border-radius:5px}
+#worksheet .wk-controls{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+#worksheet .wk-primary{border-radius:var(--dr);background:var(--action);color:var(--onaction);padding:12px 18px;justify-content:center;min-height:48px}
+#worksheet .wk-primary:hover{box-shadow:inset 0 0 0 2px var(--carbon)}
+#worksheet :is(button:not(.wk-primary),a){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;color:var(--action)}
+#worksheet :is(button:not(.wk-primary),a):hover{text-decoration-thickness:2px}
+#worksheet :focus-visible{outline:3px solid var(--action)!important;outline-offset:3px;box-shadow:0 0 0 3px var(--ground)}
+#worksheet .wk-small{font-size:14px;margin-top:8px;line-height:1.55}
+#worksheet .wk-slip{background:var(--paper);padding:clamp(21px,2.4vw,36px);border-radius:var(--dr);border:1px solid var(--rule);border-radius:20px 20px 20px 2px;border-left:4px solid var(--action)}
+#worksheet .wk-top{padding-bottom:13px;border-bottom:1px solid var(--rule)}
+#worksheet #wk-output{margin:20px 0;scroll-margin-block:20px;padding-inline:4px}
+#worksheet #wk-head{font-size:clamp(28px,3vw,45px);color:var(--action);font-variant-numeric:tabular-nums;line-height:1.22}
+#worksheet #wk-basis{margin:9px 0 14px;font-size:15px;white-space:pre-line}
+#worksheet ol{list-style:decimal-leading-zero;padding-left:36px}
+#worksheet li{padding:4px 0 4px 4px;line-height:1.55}
+#worksheet li::marker{font:650 13px var(--mono);color:var(--action)}
+#worksheet .wk-tools{border-top:1px solid var(--rule);padding-top:8px}
+#worksheet #wk-feedback:not(:empty){color:var(--action);font-weight:600}
+#worksheet #wk-feedback:empty{margin:0}
+#worksheet #wk-service{margin-top:30px;border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent;padding:0;box-shadow:none}
+#worksheet summary{width:100%;display:flex;justify-content:space-between;gap:18px;min-height:64px;font-size:16px;font-weight:650;padding:10px 3px;list-style:none}
+#worksheet summary::-webkit-details-marker{display:none}
+#worksheet summary:after{content:none}
+#worksheet .wk-plus{display:grid;place-items:center;font:500 26px/1 var(--mono);color:var(--action)}
+#worksheet .wk-plus::before{content:"+"}
+#worksheet [open] .wk-plus::before{content:"−"}
+#worksheet .wk-consult{padding:12px 0 30px}
+#worksheet .wk-consult p{margin-top:10px}
+#worksheet #wk-offer{margin:7px 0 0}
+#worksheet #wk-preview{margin-top:20px}
+@media(max-width:860px){
+ #worksheet :is(.wk-grid,.wk-consult){grid-template-columns:minmax(0,1fr);gap:24px}
+ #worksheet :is(.wk-grid,#wk-service){max-width:600px}
+ #worksheet #wk-service{margin-top:24px}
+ #worksheet .wk-consult{gap:15px}
+}
+@media(max-width:540px){
+ #worksheet .wk-fields{grid-template-columns:minmax(0,1fr);gap:11px;margin:14px 0}
+ #worksheet .wk-controls{gap:4px 16px}
+ #worksheet .wk-slip{padding:18px}
+ #worksheet .wk-small{font-size:14px}
+ #worksheet .wk-tools button{font-size:14px}
+ #worksheet .wk-primary{padding-inline:14px}
+ #worksheet .wk-kicker,#worksheet .wk-top{font-size:12px}
+ #worksheet ol{padding-left:34px}
+ .deck .deck-intro .wk-jump{font-size:14px}
+}
+@media print{#worksheet :is(#wk-service,.wk-tools,.wk-controls){display:none}}
+@media(max-width:640px){#author-links .deck-urls{max-width:315px}}
+@media(max-width:360px){
+ #worksheet .wk-tools{justify-content:flex-start;gap:0 16px}
+ #worksheet .wk-slip{padding-inline:15px}
+}
+@media(prefers-reduced-motion:reduce){#worksheet *{transition:none!important}}
+
+#worksheet .wk-scale{position:relative;height:9px;overflow:hidden;border-radius:6px;background:var(--rule);margin-top:14px}#wk-meter{display:block;height:100%;background:var(--action)}
+#worksheet ol{border-inline-start:2px dashed var(--rule);padding-left:22px}#worksheet li{list-style-type:circle}#worksheet li::marker{font-size:18px}
