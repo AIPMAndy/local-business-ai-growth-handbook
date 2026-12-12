@@ -13,7 +13,7 @@
   document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copy)));
   document.querySelectorAll('[data-copy-target]').forEach(b=>b.addEventListener('click',()=>copy($(b.dataset.copyTarget)?.innerText||'')));
   const search=$('chapterSearch');
-  if(search){search.addEventListener('input',()=>{const term=search.value.trim().toLowerCase();let n=0;document.querySelectorAll('.chapter-card').forEach(c=>{const show=c.dataset.search.includes(term);c.hidden=!show;if(show)n++;});$('resultCount').textContent=`${n} 章`;});}
+  if(search){search.addEventListener('input',()=>{const term=search.value.trim().toLowerCase();let n=0;document.querySelectorAll('.chapter-card').forEach(c=>{const show=c.dataset.search.includes(term);c.hidden=!show;if(show)n++;});$('resultCount').textContent=!n?'未找到匹配章节':`${n} 章`;});}
   $('clearChapterSearch')?.addEventListener('click',()=>{if(!search)return;search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));search.focus();});
   // Chapter completion. Kept separate from the daily checklist.
   document.querySelectorAll('.toggle-done').forEach(b=>{const key=b.dataset.key;const update=()=>{const done=read(key,false);b.textContent=done?'已完成 · 点击取消':'标记本章完成 ✓';};b.addEventListener('click',()=>{save(key,!read(key,false));update();toast('章节状态已保存在此设备');});update();});

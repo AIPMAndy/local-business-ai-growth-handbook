@@ -46,10 +46,13 @@ try {
     assert.deepEqual(errors, [], 'No page errors');
     await page.screenshot({ path: 'qa/browser/local-home-' + width + '.png', fullPage: true });
     results.push({ width, chapters, copiedWechat: true, horizontalOverflow: false });
+    await page.locator('[data-language]').click();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+    assert.ok(await page.locator('#author-links a[href="https://x.com/AIPMAndy"]').isVisible());
     await context.close();
   }
 
-  const context = await browser.newContext({ viewport: { width: 390, height: 820 }, acceptDownloads: true });
+  const context = await browser.newContext({ viewport: { width: 390, height: 820 }, locale: "zh-CN", acceptDownloads: true });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
