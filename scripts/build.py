@@ -41,6 +41,7 @@ def page(title,desc,content,filename,depth=0,active='',js=True):
     if filename=='tools.html': script+='<script defer src="assets/tool-language.js"></script>'
     if filename == 'index.html':
         entry = (ROOT/'design/start.html').read_text(encoding='utf-8')
+        head = head.replace('</head>', f'<link rel="alternate" type="text/plain" href="{SITE}llms.txt" title="手册导读 / Reading guide"></head>')
         head = head.replace('</head>', '<meta property="og:url" content="'+SITE+'"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="assets/start.css"><script blocking="render" defer src="assets/app.js"></script><script blocking="render" defer src="assets/start.js"></script></head>')
         script=''
         return head+f'<body>{entry}{content}</main>{foot()}<div id="toast" role="status" aria-live="polite"></div>{script}</body></html>'
