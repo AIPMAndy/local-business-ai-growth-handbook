@@ -1,0 +1,330 @@
+{
+  "product": "local-business-ai-growth-handbook",
+  "title": {
+    "zh": "门店获客的四个环节",
+    "en": "Four steps to a store visit"
+  },
+  "canonical": "https://aipmandy.github.io/local-business-ai-growth-handbook/",
+  "languages": [
+    "zh-CN",
+    "en"
+  ],
+  "access": {
+    "login": false,
+    "submission": false,
+    "api": false,
+    "writes": false,
+    "scope": "Local worksheet only. No progress updates, messages or payments."
+  },
+  "privacy": {
+    "zh": "输入只在本页处理。不要填写客户资料，也不要将输入放进链接。",
+    "en": "Entries stay on this page. Omit customer data and keep inputs out of links."
+  },
+  "evidence": {
+    "zh": "教学模拟，链接说明方法，示例数字不代表实际经营结果。",
+    "en": "Simulations only. Sources document the method. Figures are not observed results."
+  },
+  "reading": "https://aipmandy.github.io/local-business-ai-growth-handbook/llms.txt",
+  "guide": "https://aipmandy.github.io/local-business-ai-growth-handbook/agent-guide.md",
+  "reference": "https://aipmandy.github.io/local-business-ai-growth-handbook/#worked-example",
+  "rule": {
+    "zh": "最多 9 位非负整数，不输入逗号。",
+    "en": "Use up to nine digits without decimal points or commas."
+  },
+  "method": {
+    "zh": "100 × 第二项 ÷ 第一项，最多两位小数。极小非零比率显示 <0.01%，极接近 100% 时显示 >99.99%。",
+    "en": "100 × second count / first count, at most two decimals. Nonzero near-zero and near-full rates display <0.01% and >99.99%."
+  },
+  "validation": {
+    "zh": "同一批次、相同范围，第一项大于 0，第二项不能超过第一项。未知数先核实，不能直接填零。",
+    "en": "Use the same cohort and scope. The first count must be positive. The second cannot exceed it. Verify missing counts first."
+  },
+  "conversion": {
+    "zh": "有效咨询须有真实需求、服务匹配和跟进许可。到店、复购分开统计。",
+    "en": "Confirm need, fit and consent. Verify visits and repurchases separately."
+  },
+  "actions": {
+    "form": "#wk-form",
+    "submit": "#wk-form button[type=\"submit\"]",
+    "example": "#wk-example",
+    "label": "#wk-label",
+    "result": "#wk-head",
+    "explanation": "#wk-basis",
+    "steps": "#wk-list",
+    "error": "#wk-error"
+  },
+  "onError": {
+    "zh": "核对标错的字段后重试。错误时仍可见的教学示例不能当作结果。",
+    "en": "Correct the indicated field and resubmit. Do not read a worked example as the result of a failed calculation."
+  },
+  "tasks": [
+    {
+      "id": "exercise-1",
+      "entry": "https://aipmandy.github.io/local-business-ai-growth-handbook/?lang=zh&stop=maps#worksheet",
+      "question": {
+        "zh": "80 人看过门店页，12 人导航，到店率是多少？",
+        "en": "If 12 of 80 listing viewers requested directions, how many visited?"
+      },
+      "answer": {
+        "zh": "只能算出导航率。12 位发起导航的人 ÷ 80 位浏览者 = 15%。确认实际到店还需要签到或核销记录。",
+        "en": "The direction request rate is 12 ÷ 80 = 15%. To count visits, check attendance or redemption records."
+      },
+      "limits": {
+        "zh": "同一门店、同一时段按人去重。导航、咨询、到店、复购分别核对。下方各例使用独立样本，不能相乘。",
+        "en": "Deduplicate people for one store and one time window. Verify each event separately. These examples use independent samples. Do not multiply their rates."
+      },
+      "fields": [
+        {
+          "name": "listing_viewers",
+          "selector": "#wk-field-0",
+          "label": {
+            "zh": "查看门店页人数",
+            "en": "Listing viewers"
+          },
+          "unit": "人",
+          "required": true,
+          "example": "80",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999999999
+        },
+        {
+          "name": "direction_requesters",
+          "selector": "#wk-field-1",
+          "label": {
+            "zh": "其中发起导航人数",
+            "en": "People requesting directions"
+          },
+          "unit": "人",
+          "required": true,
+          "example": "12",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999,
+          "maxField": "listing_viewers"
+        }
+      ],
+      "expected": {
+        "headlineIncludes": "15%"
+      },
+      "workedExample": "https://aipmandy.github.io/local-business-ai-growth-handbook/#exercise-1",
+      "source": [
+        {
+          "name": {
+            "zh": "第 23 章 · 经营指标",
+            "en": "23 · Store metrics"
+          },
+          "url": "https://aipmandy.github.io/local-business-ai-growth-handbook/chapters/23.html"
+        }
+      ],
+      "next": {
+        "title": {
+          "zh": "检查门店利润",
+          "en": "Check store margins"
+        },
+        "url": "https://aipmandy.github.io/local-business-ai-growth-handbook/tools.html"
+      }
+    },
+    {
+      "id": "exercise-2",
+      "entry": "https://aipmandy.github.io/local-business-ai-growth-handbook/?lang=zh&stop=leads#worksheet",
+      "question": {
+        "zh": "60 人看服务，9 人询问，都是有效客户吗？",
+        "en": "Are all 9 enquiries from 60 service viewers qualified?"
+      },
+      "answer": {
+        "zh": "9 ÷ 60 = 15% 是发起咨询率。逐条核实后，若仅 5 人提出真实需求、符合服务范围并同意跟进，有效咨询率为 5 ÷ 60 ≈ 8.33%。",
+        "en": "9 ÷ 60 = 15% initiated an enquiry. If five have a real need, fit the service area and permit follow-up, the qualified rate is 5 ÷ 60 ≈ 8.33%."
+      },
+      "limits": {
+        "zh": "去掉重复消息和无关问候。表单第二项填发起咨询人数，有效咨询另记。",
+        "en": "Exclude duplicates and unrelated greetings. Enter initiators in field two. Track qualified enquiries separately."
+      },
+      "fields": [
+        {
+          "name": "service_viewers",
+          "selector": "#wk-field-0",
+          "label": {
+            "zh": "查看服务人数",
+            "en": "Service viewers"
+          },
+          "unit": "人",
+          "required": true,
+          "example": "60",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999999999
+        },
+        {
+          "name": "enquirers",
+          "selector": "#wk-field-1",
+          "label": {
+            "zh": "其中发起咨询人数",
+            "en": "People who enquired"
+          },
+          "unit": "人",
+          "required": true,
+          "example": "9",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999,
+          "maxField": "service_viewers"
+        }
+      ],
+      "expected": {
+        "headlineIncludes": "15%"
+      },
+      "workedExample": "https://aipmandy.github.io/local-business-ai-growth-handbook/#exercise-2",
+      "source": [
+        {
+          "name": {
+            "zh": "第 19 章 · 需求判断",
+            "en": "19 · Enquiries"
+          },
+          "url": "https://aipmandy.github.io/local-business-ai-growth-handbook/chapters/19.html"
+        }
+      ],
+      "next": {
+        "title": {
+          "zh": "检查门店利润",
+          "en": "Check store margins"
+        },
+        "url": "https://aipmandy.github.io/local-business-ai-growth-handbook/tools.html"
+      }
+    },
+    {
+      "id": "exercise-3",
+      "entry": "https://aipmandy.github.io/local-business-ai-growth-handbook/?lang=zh&stop=visits#worksheet",
+      "question": {
+        "zh": "约了 20 人，实际来了 14 人，到店怎么算？",
+        "en": "Fourteen of 20 booked guests attended. What was the attendance rate?"
+      },
+      "answer": {
+        "zh": "本期应到的 20 人里，14 人有到店凭证，14 ÷ 20 = 70%。不能用所有导航人数作分母。",
+        "en": "Fourteen verified attendees divided by 20 customers due in this period gives 70%. Use bookings due, not total direction requests."
+      },
+      "limits": {
+        "zh": "按预约日核对签到或核销。到店后是否付款另记。",
+        "en": "Match check-ins or redemptions to booking dates. Track payment separately."
+      },
+      "fields": [
+        {
+          "name": "booked",
+          "selector": "#wk-field-0",
+          "label": {
+            "zh": "已预约人数",
+            "en": "People with bookings"
+          },
+          "unit": "人",
+          "required": true,
+          "example": "20",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999999999
+        },
+        {
+          "name": "attended",
+          "selector": "#wk-field-1",
+          "label": {
+            "zh": "实际到店人数",
+            "en": "People who arrived"
+          },
+          "unit": "人",
+          "required": true,
+          "example": "14",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999,
+          "maxField": "booked"
+        }
+      ],
+      "expected": {
+        "headlineIncludes": "70%"
+      },
+      "workedExample": "https://aipmandy.github.io/local-business-ai-growth-handbook/#exercise-3",
+      "source": [
+        {
+          "name": {
+            "zh": "第 23 章 · 经营指标",
+            "en": "23 · Store metrics"
+          },
+          "url": "https://aipmandy.github.io/local-business-ai-growth-handbook/chapters/23.html"
+        }
+      ],
+      "next": {
+        "title": {
+          "zh": "检查门店利润",
+          "en": "Check store margins"
+        },
+        "url": "https://aipmandy.github.io/local-business-ai-growth-handbook/tools.html"
+      }
+    },
+    {
+      "id": "exercise-4",
+      "entry": "https://aipmandy.github.io/local-business-ai-growth-handbook/?lang=zh&stop=repeat#worksheet",
+      "question": {
+        "zh": "50 位新客里有 8 人再来，能算复购吗？",
+        "en": "Do eight repeat visits among 50 first-time visitors mean eight repeat sales?"
+      },
+      "answer": {
+        "zh": "若 50 人都有完整 30 天观察期，8 人再次到店，回访率为 8 ÷ 50 = 16%。复购还要有第二次实际付款。",
+        "en": "With a complete 30-day window, eight returners out of 50 first-time visitors give a 16% return rate. A repeat purchase requires a second payment."
+      },
+      "limits": {
+        "zh": "只比较观察期完整的首访顾客。不能把同一次到店的两条记录算两次。",
+        "en": "Use first-time visitors with complete follow-up. Merge duplicate records of one visit."
+      },
+      "fields": [
+        {
+          "name": "first_visitors",
+          "selector": "#wk-field-0",
+          "label": {
+            "zh": "首次到店人数",
+            "en": "First-time visitors"
+          },
+          "unit": "人",
+          "required": true,
+          "example": "50",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999999999
+        },
+        {
+          "name": "returning_visitors",
+          "selector": "#wk-field-1",
+          "label": {
+            "zh": "其中再次到店人数",
+            "en": "People who returned"
+          },
+          "unit": "人",
+          "required": true,
+          "example": "8",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999,
+          "maxField": "first_visitors"
+        }
+      ],
+      "expected": {
+        "headlineIncludes": "16%"
+      },
+      "workedExample": "https://aipmandy.github.io/local-business-ai-growth-handbook/#exercise-4",
+      "source": [
+        {
+          "name": {
+            "zh": "第 21 章 · 复购",
+            "en": "21 · Repeat sales"
+          },
+          "url": "https://aipmandy.github.io/local-business-ai-growth-handbook/chapters/21.html"
+        }
+      ],
+      "next": {
+        "title": {
+          "zh": "检查门店利润",
+          "en": "Check store margins"
+        },
+        "url": "https://aipmandy.github.io/local-business-ai-growth-handbook/tools.html"
+      }
+    }
+  ]
+}

@@ -102,7 +102,7 @@
   actions.className='tool-locale';
   const back=document.createElement('a'), toggle=document.createElement('button');
   toggle.type='button';
-  back.href='index.html';
+  const home=location.protocol==='file:'?'index.html':'./';
   actions.append(back,toggle);
   const main=document.querySelector('main');
   (main||document.body).before(actions);
@@ -141,7 +141,7 @@
     back.textContent=english?'← Handbook':'← 返回手册';
     toggle.textContent=english?'中文':'English';
     toggle.lang=english?'zh-CN':'en';
-    back.href='index.html?lang='+(english?'en':'zh');
+    back.href=home+'?lang='+(english?'en':'zh');
     render(document.body);
     attributes.forEach(f=>f());
     document.title=english?(document.querySelector('h1')?.innerText.trim()||'Handbook')+' · Andy':originalTitle;

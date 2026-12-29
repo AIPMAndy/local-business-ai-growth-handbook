@@ -204,3 +204,23 @@ html:lang(en) .deck-intro{text-wrap:pretty}
 
 #worksheet .wk-scale{position:relative;height:9px;overflow:hidden;border-radius:6px;background:var(--rule);margin-top:14px}#wk-meter{display:block;height:100%;background:var(--action)}
 #worksheet ol{border-inline-start:2px dashed var(--rule);padding-left:22px}#worksheet li{list-style-type:circle}#worksheet li::marker{font-size:18px}
+/* Reference examples remain readable offline, with or without scripting. */
+#worksheet #worked-example{display:block;max-width:1176px;margin:20px auto 0;padding:22px 0 4px;border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent;box-shadow:none;color:var(--carbon);scroll-margin-top:24px}
+#worksheet #worked-example .ex-bar,#worksheet #worked-example .ex-end,#worksheet #worked-example .ex-resources,#worksheet #worked-example .ex-method{display:flex;align-items:center;flex-wrap:wrap;gap:0 16px}
+#worksheet #worked-example .ex-bar,#worksheet #worked-example .ex-end{justify-content:space-between}
+#worksheet #worked-example h3{font:700 19px/1.45 var(--sans);color:var(--carbon);margin:0}
+#worksheet #worked-example article{display:grid;grid-template-columns:1fr 1.7fr;gap:8px 34px;padding:19px 0;margin:0;max-width:none;border:0;border-bottom:1px solid var(--rule);box-shadow:none;background:transparent;scroll-margin-top:20px;text-align:left}
+#worksheet #worked-example article:target{border-left:3px solid var(--action);padding-left:16px}
+#worksheet #worked-example h4{font:670 clamp(18px,2vw,23px)/1.52 var(--sans);letter-spacing:0;margin:0;text-wrap:balance;color:var(--carbon)}
+#worksheet #worked-example p{font:500 16px/1.7 var(--sans);margin:0;padding:0;color:var(--carbon)}
+#worksheet #worked-example p+p{margin-top:8px;color:var(--sub)}
+#worksheet #worked-example .ex-method{grid-column:2}
+#worksheet #worked-example .ex-method,#worksheet #worked-example .ex-end p{color:var(--sub);font:500 14px/1.6 var(--sans)}
+#worksheet #worked-example .ex-end{padding-top:10px}
+#worksheet #worked-example a,#worksheet .ex-jump{font:650 14px/1.5 var(--sans);text-underline-offset:3px;min-height:44px}
+@media(max-width:860px){
+ #worksheet #worked-example{max-width:600px}
+ #worksheet #worked-example article{grid-template-columns:minmax(0,1fr);gap:10px}
+ #worksheet #worked-example .ex-method{grid-column:1;gap:0 14px}
+}
+

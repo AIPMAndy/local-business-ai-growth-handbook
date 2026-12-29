@@ -8,9 +8,24 @@
 PDF 整理日期：2026-11-13，71 页 A5 手机阅读版。索引调整不改变原文或历史来源日期。  
 微信：AIPMAndy
 
+## [练习与方法出处](https://aipmandy.github.io/local-business-ai-growth-handbook/#worked-example)
+
+[智能体指南](https://aipmandy.github.io/local-business-ai-growth-handbook/agent-guide.md) · [JSON 输入、错误及预期输出](https://aipmandy.github.io/local-business-ai-growth-handbook/task-examples.json) · [打开练习](https://aipmandy.github.io/local-business-ai-growth-handbook/#worksheet)
+
+教学模拟，链接说明方法，示例数字不代表实际经营结果。无需登录。输入只在本页处理。不要填写客户资料，也不要将输入放进链接。
+
+100 × 第二项 ÷ 第一项，最多两位小数。极小非零比率显示 <0.01%，极接近 100% 时显示 >99.99%。同一批次、相同范围，第一项大于 0，第二项不能超过第一项。未知数先核实，不能直接填零。
+
+有效咨询须有真实需求、服务匹配和跟进许可。到店、复购分开统计。
+
+- [80 人看过门店页，12 人导航，到店率是多少？](https://aipmandy.github.io/local-business-ai-growth-handbook/#exercise-1) 只能算出导航率。12 位发起导航的人 ÷ 80 位浏览者 = 15%。确认实际到店还需要签到或核销记录。
+- [60 人看服务，9 人询问，都是有效客户吗？](https://aipmandy.github.io/local-business-ai-growth-handbook/#exercise-2) 9 ÷ 60 = 15% 是发起咨询率。逐条核实后，若仅 5 人提出真实需求、符合服务范围并同意跟进，有效咨询率为 5 ÷ 60 ≈ 8.33%。
+- [约了 20 人，实际来了 14 人，到店怎么算？](https://aipmandy.github.io/local-business-ai-growth-handbook/#exercise-3) 本期应到的 20 人里，14 人有到店凭证，14 ÷ 20 = 70%。不能用所有导航人数作分母。
+- [50 位新客里有 8 人再来，能算复购吗？](https://aipmandy.github.io/local-business-ai-growth-handbook/#exercise-4) 若 50 人都有完整 30 天观察期，8 人再次到店，回访率为 8 ÷ 50 = 16%。复购还要有第二次实际付款。
+
 ## 实操入口
 
-- [教程首页](https://aipmandy.github.io/local-business-ai-growth-handbook/index.html)：按经营目标查找 26 章。
+- [教程首页](https://aipmandy.github.io/local-business-ai-growth-handbook/)：按经营目标查找 26 章。
 - [30 天执行计划](https://aipmandy.github.io/local-business-ai-growth-handbook/plan.html)：按日执行，记录真实进度。
 - [利润测算与门店诊断](https://aipmandy.github.io/local-business-ai-growth-handbook/tools.html)：基于自己的输入估算净贡献，不是收益预测。
 - [18 套 AI 提示词](https://aipmandy.github.io/local-business-ai-growth-handbook/prompts.html)

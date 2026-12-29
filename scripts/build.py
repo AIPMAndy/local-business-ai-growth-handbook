@@ -17,7 +17,9 @@ PDF_PUBLIC='downloads/local-business-ai-growth-handbook-guide.pdf'
 SOURCE_LEDGER_DATE='2026-11-10'
 phases=['定位','经营','需求','发现','内容','AI生产','生产','转化','成交','复购','数据','规模化','风险']
 def h(s):return E(str(s),quote=True)
-def link(path,depth=0):return ('../'*depth)+path
+def link(path,depth=0):
+    if path == 'index.html':return '../'*depth or './'
+    return ('../'*depth)+path
 
 def label(s):return f'<span class="eyebrow">{h(s)}</span>'
 def badge(s):return f'<span class="tag">{h(s)}</span>'
@@ -30,18 +32,32 @@ def nav(depth=0,active=''):
     return f'<header class="top"><div class="container nav-inner"><a href="{link("index.html",depth)}" class="logo"><span class="logo-emblem">A</span><span>LOCAL <strong>GROWTH</strong><small>AI · PLAYBOOK</small></span></a><nav aria-label="主导航">{items}</nav><a class="top-cta" href="{SERVICE}" target="_blank" rel="noopener noreferrer">企业服务 ↗</a></div></header><div class="contact-strip" aria-label="作者业务联系方式"><div class="container contact-inner"><span>业务合作 · 星觉科技</span><a href="{CORP}" target="_blank" rel="noopener noreferrer">企业官网：www.a6no1.cn ↗</a><span>微信：<strong>AIPMAndy</strong></span><button type="button" data-copy="AIPMAndy" aria-label="复制微信号 AIPMAndy">复制微信号</button></div></div>'
 def foot(depth=0):
     return f'''<footer class="footer"><div class="container footer-grid"><div><strong>AI酋长Andy</strong><p>本地生意 AI 获客保姆级攻略 · 免费开源<br>先修好生意链路，再用 AI 提效。</p><small>© 2026 AI酋长Andy · MIT · 版本 {h(D['version'])} · 更新 {h(D['updated'])}</small></div><div class="footlinks"><a href="{link('privacy.html',depth)}">隐私与数据边界</a><a href="{link('sources.html',depth)}">官方来源</a><a href="{REPO}" target="_blank" rel="noopener noreferrer">GitHub 仓库</a><a href="{HOME}" target="_blank" rel="noopener noreferrer">作者官网</a></div><div><span class="foot-ad">广告 · 作者商业服务</span><p><a href="{SERVICE}" target="_blank" rel="noopener noreferrer">企业 AI+IP 获客咨询</a></p><p><a href="{CORP}" target="_blank" rel="noopener noreferrer">星觉科技</a></p><p><a href="https://x.com/AIPMAndy">X @AIPMAndy ↗</a></p><p>微信：<button class="text-button copy" data-copy="AIPMAndy">AIPMAndy（复制）</button></p></div></div></footer>'''
+def example_parts(base):
+    guide = json.loads((ROOT / 'task-examples.json').read_text(encoding='utf-8'))
+    def link(url):
+        return base + url.removeprefix(guide['canonical'])
+    return [
+        {'@type': 'WebPageElement', '@id': link(t['workedExample']), 'url': link(t['workedExample']),
+         'inLanguage': 'zh-CN', 'name': t['question']['zh'],
+         'text': t['answer']['zh'] + ' ' + t['limits']['zh'],
+         'citation': [link(ref['url']) for ref in t['source']]}
+        for t in guide['tasks']
+    ]
+
+def public_url(path):
+    return SITE if path == 'index.html' else SITE + path
+
 def page(title,desc,content,filename,depth=0,active='',js=True):
-    path=filename
-    canonical=SITE+path
+    canonical=public_url(filename)
     schema={'@context':'https://schema.org','@type':'WebPage','name':title,'description':desc,'url':canonical,'inLanguage':'zh-CN','dateModified':D['updated'],'author':{'@type':'Person','name':'AI酋长Andy','url':HOME},'isPartOf':{'@type':'WebSite','name':D['title'],'url':SITE}}
-    if filename=='index.html':schema.update(inLanguage=['zh-CN','en'])
+    if filename=='index.html':schema.update(inLanguage=['zh-CN','en'],hasPart=example_parts(SITE))
     if filename=='sources.html':schema['citation']=[item['url'] for item in D['sources']]
-    head=f'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f9f0"><meta name="description" content="{h(desc)}"><meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="{SITE}assets/share.jpg"><link rel="canonical" href="{h(SITE if filename=="index.html" else canonical)}"><link rel="icon" type="image/svg+xml" href="{link('assets/favicon.svg',depth)}"><link rel="stylesheet" href="{link('assets/style.css',depth)}"><title>{h(title)} · 本地生意 AI 获客保姆级攻略</title><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>'''
+    head=f'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f9f0"><meta name="description" content="{h(desc)}"><meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="{SITE}assets/share.jpg"><link rel="canonical" href="{h(canonical)}"><link rel="icon" type="image/svg+xml" href="{link('assets/favicon.svg',depth)}"><link rel="stylesheet" href="{link('assets/style.css',depth)}"><title>{h(title)} · 本地生意 AI 获客保姆级攻略</title><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>'''
     script=f'<script defer src="{link("assets/app.js",depth)}"></script>' if js else ''
     if filename=='tools.html': script+='<script defer src="assets/tool-language.js"></script>'
     if filename == 'index.html':
         entry = (ROOT/'design/start.html').read_text(encoding='utf-8')
-        head = head.replace('</head>', f'<link rel="alternate" type="text/plain" href="{SITE}llms.txt" title="手册导读 / Reading guide"></head>')
+        head = head.replace('</head>', f'<link rel="help" type="text/markdown" href="agent-guide.md" title="练习指南 / Agent guide"><link rel="describedby" type="application/json" href="task-examples.json" title="算例 / Worked examples"><link rel="alternate" type="text/plain" href="{SITE}llms.txt" title="手册导读 / Reading guide"></head>')
         head = head.replace('</head>', '<meta property="og:url" content="'+SITE+'"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="assets/start.css"><script blocking="render" defer src="assets/app.js"></script><script blocking="render" defer src="assets/start.js"></script></head>')
         script=''
         return head+f'<body>{entry}{content}</main>{foot()}<div id="toast" role="status" aria-live="polite"></div>{script}</body></html>'
@@ -60,9 +76,9 @@ def chapter(ch):
     num=int(ch['id']); before=D['chapters'][num-2] if num>1 else None;after=D['chapters'][num] if num<len(D['chapters']) else None
     steps=''.join(f'<article class="action-card"><div class="action-number">{s["n"]:02}</div><div><h3>{h(s["action"])}</h3><p>完成标准：{h(s["check"])}</p></div></article>' for s in ch['steps'])
     prs=''.join(f'<li><a href="../prompts.html">复制提示词模板 {i+1}</a></li>' for i in range(0,1))
-    pn=(f'<a href="{before["id"]}.html">← {h(before["title"])}</a>' if before else '<a href="../index.html#chapters">← 返回章节列表</a>')
+    pn=(f'<a href="{before["id"]}.html">← {h(before["title"])}</a>' if before else '<a href="../#chapters">← 返回章节列表</a>')
     nn=(f'<a href="{after["id"]}.html">{h(after["title"])} →</a>' if after else '<a href="../plan.html">去做30天计划 →</a>')
-    return f'''<div class="container page-pad"><div class="breadcrumb"><a href="../index.html">首页</a> / <a href="../index.html#chapters">课程</a> / 第{ch['id']}章</div><section class="article-hero">{label(ch['phase']+' · 保姆级实操')}<h1>{h(ch['title'])}</h1><p>{h(ch['goal'])}</p><div class="article-tags">{badge('4步内实操')}{badge('真实凭证验收')}{badge('免费开源')}</div></section><div class="article-layout"><article><div class="section-sub"><h2>照着做，一步一步来</h2><p>每完成一步，请保存截图、表格或客户实际反馈。以下动作可能需要你到官方商家后台操作，本网站不会索取账号密码。</p></div><div class="action-list">{steps}</div><div class="note warn"><strong>容易踩的坑</strong><p>{h(ch['warning'])}</p></div><div class="note success"><strong>本章交付物</strong><p>{h(ch['proof'])}</p><button class="btn tiny outline toggle-done" data-key="chapter-{ch['id']}">标记本章完成 ✓</button></div><div class="chapter-nav">{pn}{nn}</div></article><aside class="article-aside"><div class="aside-box"><small>CHAPTER {ch['id']}/26</small><h3>先完成，再继续</h3><p>阅读不算完成。把证据留在你自己控制的本地表格里。</p><a href="../plan.html">查看30天计划 ↗</a><a href="../prompts.html">AI 提示词库 ↗</a><a href="../tools.html">测算工具 ↗</a></div>{brand_card(True)}</aside></div></div>'''
+    return f'''<div class="container page-pad"><div class="breadcrumb"><a href="../">首页</a> / <a href="../#chapters">课程</a> / 第{ch['id']}章</div><section class="article-hero">{label(ch['phase']+' · 保姆级实操')}<h1>{h(ch['title'])}</h1><p>{h(ch['goal'])}</p><div class="article-tags">{badge('4步内实操')}{badge('真实凭证验收')}{badge('免费开源')}</div></section><div class="article-layout"><article><div class="section-sub"><h2>照着做，一步一步来</h2><p>每完成一步，请保存截图、表格或客户实际反馈。以下动作可能需要你到官方商家后台操作，本网站不会索取账号密码。</p></div><div class="action-list">{steps}</div><div class="note warn"><strong>容易踩的坑</strong><p>{h(ch['warning'])}</p></div><div class="note success"><strong>本章交付物</strong><p>{h(ch['proof'])}</p><button class="btn tiny outline toggle-done" data-key="chapter-{ch['id']}">标记本章完成 ✓</button></div><div class="chapter-nav">{pn}{nn}</div></article><aside class="article-aside"><div class="aside-box"><small>CHAPTER {ch['id']}/26</small><h3>先完成，再继续</h3><p>阅读不算完成。把证据留在你自己控制的本地表格里。</p><a href="../plan.html">查看30天计划 ↗</a><a href="../prompts.html">AI 提示词库 ↗</a><a href="../tools.html">测算工具 ↗</a></div>{brand_card(True)}</aside></div></div>'''
 
 def planpage():
     weeks=['摸清生意','修好可发现性','做出真实内容','承接咨询与复购','完成复盘']
@@ -142,12 +158,15 @@ def build():
     if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
         raise ValueError("Pages PDF did not match the reviewed edition")
     from xml.sax.saxutils import escape as X
-    urls=''.join(f'<url><loc>{X(SITE+name)}</loc><lastmod>{D["updated"]}</lastmod></url>' for name in pages)
+    urls=''.join(f'<url><loc>{X(public_url(name))}</loc><lastmod>{D["updated"]}</lastmod></url>' for name in pages)
     (OUT/'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>',encoding='utf-8')
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+SITE+'sitemap.xml\n',encoding='utf-8')
     # The repository index is authoritative; clean builds must publish identical bytes.
-    shutil.copy2(ROOT/'llms.txt',OUT/'llms.txt')
+    for guide in ('llms.txt', 'agent-guide.md', 'task-examples.json'):
+        shutil.copy2(ROOT/guide, OUT/guide)
     (OUT/'.nojekyll').write_text('',encoding='utf-8')
-    (OUT/'404.html').write_text(pages['index.html'],encoding='utf-8')
+    missing = pages['index.html'].replace('<head>', '<head><base href="'+SITE+'"><meta name="robots" content="noindex">', 1)
+    missing = missing.replace('<body>', '<body><p role="status">此链接没有对应页面。<a href="./">返回本地生意手册</a></p>', 1)
+    (OUT/'404.html').write_text(missing, encoding='utf-8')
     print(f'Built {len(pages)} content pages +404; output={OUT}')
 if __name__=='__main__':build()

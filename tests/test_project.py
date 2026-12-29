@@ -108,7 +108,7 @@ class ProjectChecks(unittest.TestCase):
         self.assertEqual(len(set(urls)),len(urls))
         self.assertEqual((SITE/'llms.txt').read_bytes(),(ROOT/'llms.txt').read_bytes())
         links=set(re.findall(r'\]\((https://[^)]+)\)',llms))
-        for required in ('index.html','plan.html','tools.html','prompts.html','scripts.html','cases.html','sources.html','privacy.html','downloads/local-business-ai-growth-handbook-guide.pdf','content.json'):
+        for required in ('','plan.html','tools.html','prompts.html','scripts.html','cases.html','sources.html','privacy.html','downloads/local-business-ai-growth-handbook-guide.pdf','content.json'):
             self.assertIn(origin+required,links)
         for url in ('https://metaver.vip/','https://www.a6no1.cn/','https://metaver.vip/services'):
             self.assertIn(url,links)
@@ -116,18 +116,28 @@ class ProjectChecks(unittest.TestCase):
         self.assertIn('2026-11-10',llms)
         for url in links:
             if not url.startswith(origin):continue
-            rel=url[len(origin):]
-            target=(SITE/rel).resolve()
+            rel=url[len(origin):].split('#')[0].split('?')[0]
+            target=(SITE/(rel or 'index.html')).resolve()
             self.assertTrue(target.is_relative_to(SITE.resolve()) and target.is_file(),url)
-            if rel.endswith('.html'):self.assertIn(url,urls)
-        self.assertEqual(set(urls),{origin+str(p.relative_to(SITE)).replace('\\','/') for p in SITE.rglob('*.html') if p.name!='404.html'})
+            if not rel or rel.endswith('.html'):self.assertIn(origin+rel,urls)
+        def expected(p):
+            return origin if p == SITE/'index.html' else origin+p.relative_to(SITE).as_posix()
+        self.assertIn(origin, urls)
+        self.assertNotIn(origin+'index.html', urls)
+        self.assertNotIn(origin+'index.html', links)
+        self.assertTrue((SITE/'index.html').is_file())
+        self.assertEqual(set(urls),{expected(p) for p in SITE.rglob('*.html') if p.name!='404.html'})
         for p in SITE.rglob('*.html'):
             if p.name=='404.html':continue
             html=p.read_text(encoding='utf-8')
             blocks=re.findall(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)
             self.assertEqual(len(blocks),1,str(p))
             structured=json.loads(blocks[0])
-            self.assertEqual(structured['url'],origin+str(p.relative_to(SITE)).replace('\\','/'))
+            self.assertEqual(structured['url'],expected(p))
+            self.assertEqual(re.findall(r'<link rel="canonical" href="([^"]+)"',html), [expected(p)])
+            if p.name=='index.html':
+                self.assertIn('<meta property="og:url" content="'+origin+'">',html)
+                self.assertEqual(len(structured['hasPart']),4)
             self.assertEqual(structured['author']['url'],'https://metaver.vip/')
             self.assertEqual(structured['dateModified'],DATA['updated'])
         source=(SITE/'sources.html').read_text(encoding='utf-8')
