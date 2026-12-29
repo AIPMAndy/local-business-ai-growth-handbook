@@ -30,7 +30,7 @@
     $('exportAudit')?.addEventListener('click',()=>{
       const passed=audit.filter(el=>el.checked).length;
       const lines=audit.map((el,i)=>`${String(i+1).padStart(2,'0')}. [${el.checked?'已通过':'待核验'}] ${el.closest('label')?.querySelector('span')?.textContent?.trim()||el.dataset.audit}`);
-      const report=['门店 10 项体检｜由使用者自行勾选',`已通过：${passed} / ${audit.length}`,'',...lines,'','未勾选=待核验，不意味着不合格；这不是第三方认证或经营结果。','资料仅在本机生成，不上传客户资料。','AI 酋长 Andy｜微信 AIPMAndy｜https://metaver.vip/｜https://www.a6no1.cn/｜https://metaver.vip/services'].join('\n');
+      const report=['门店 10 项体检｜由使用者自行勾选',`已通过：${passed} / ${audit.length}`,'',...lines,'','未勾选=待核验，不意味着不合格；这不是第三方认证或经营结果。','资料仅在本机生成，不上传客户资料。','AI酋长Andy｜微信 AIPMAndy｜https://metaver.vip/｜https://www.a6no1.cn/｜https://metaver.vip/services'].join('\n');
       download('门店10项体检-本地记录.txt',report,'text/plain');
     });
     $('resetAudit')?.addEventListener('click',()=>{
