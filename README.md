@@ -8,12 +8,12 @@
 **71 页 · A5 手机阅读版 · 可点击目录 · 0.82 MB**  
 整理日期：2026-11-13。包含完整实操正文、案例、模板与原始来源；平台规则与价格沿用原资料的核查日期。
 
-**作者与服务（广告）**：AI 酋长 Andy · 个人微信 **AIPMAndy** · [个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/)。免费教程可直接使用，咨询与合作自愿选择。
+**作者与服务（广告）**：AI酋长Andy · 个人微信 **AIPMAndy** · [个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/)。免费教程可直接使用，咨询与合作自愿选择。
 <!-- andy-pdf-edition:end -->
 
 > **一家实体店真正需要的不是 AI 帮你发 100 条视频，而是让附近的人找到你、相信你、咨询你、到店、成交，再回来。**
 
-**作者：AI 酋长 Andy** · [个人官网](https://metaver.vip/) · [星觉科技](https://www.a6no1.cn/) · [企业 AI + IP 获客](https://metaver.vip/services) · 业务微信：`AIPMAndy`
+**作者：AI酋长Andy** · [个人官网](https://metaver.vip/) · [星觉科技](https://www.a6no1.cn/) · [企业 AI + IP 获客](https://metaver.vip/services) · 业务微信：`AIPMAndy`
 
 <!-- andy-geo:start -->
 ## 一句话简介
@@ -114,7 +114,7 @@ local-business-ai-growth-handbook/
 
 > **广告 · 作者商业服务**
 >
-> 通用方法完全免费开放；如果你希望围绕自己门店做方案、搭建内容生产和线索承接，可以了解 [星觉科技企业 AI+IP 获客服务](https://metaver.vip/services)，访问 [星觉科技官网](https://www.a6no1.cn/) 或 [AI 酋长 Andy 官网](https://metaver.vip/)。业务微信：**`AIPMAndy`**（请备注“本地生意”）。
+> 通用方法完全免费开放；如果你希望围绕自己门店做方案、搭建内容生产和线索承接，可以了解 [星觉科技企业 AI+IP 获客服务](https://metaver.vip/services)，访问 [星觉科技官网](https://www.a6no1.cn/) 或 [AI酋长Andy 官网](https://metaver.vip/)。业务微信：**`AIPMAndy`**（请备注“本地生意”）。
 
 网站的首屏路线区、课程侧栏、首页末尾、页脚均有清晰标注的商业入口；**购买服务不是使用免费课程的前提**。
 
